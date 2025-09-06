@@ -11,6 +11,7 @@ import Sombras from "./pages/Sombras";
 import Efectos from "./pages/Efectos";
 import Practica1 from "./components/Practica1";
 import Practica2 from "./components/Practica2";
+import Practica6 from "./components/Practica6";
 import Laboratorio1 from "./pages/Laboratorio1";
 
 
@@ -23,6 +24,7 @@ const routes = [
   { path: "ejercicio5", element: <Ejercicio5 /> },
   { path: "practica1", element: <Practica1 /> },
   { path: "practica2", element: <Practica2 /> },
+  { path: "practica6", element: <Practica6 /> },
   { path: "luces", element: <Luces /> },
   { path: "sombras", element: <Sombras /> },
   { path: "efectos", element: <Efectos /> },

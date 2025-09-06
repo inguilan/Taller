@@ -39,6 +39,7 @@ function Layout() {
                   <Dropdown.Item href="/laboratorio1">Albedo - Alpha - Transparent</Dropdown.Item>
                   <Dropdown.Item href="/practica1">Practica-1</Dropdown.Item> {/* Nueva opción */}
                   <Dropdown.Item href="/practica2">Practica-2</Dropdown.Item> {/* Nueva opción */}
+                  <Dropdown.Item href="/practica6">Practica-6</Dropdown.Item> {/* Nueva opción */}
                 </Dropdown.Menu>
               </Dropdown>
             </Nav>

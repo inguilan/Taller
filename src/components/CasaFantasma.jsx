@@ -272,6 +272,70 @@ const CasaEscena = () => {
       graves.add(grave);
     }
 
+    // Crear un grupo para las cruces
+    const crossGroup = new THREE.Group();
+
+    // Crear las partes de la cruz
+    const verticalBox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.2, 1, 0.2),
+      new THREE.MeshStandardMaterial({ color: "brown" })
+    );
+    const horizontalBox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.6, 0.2, 0.2),
+      new THREE.MeshStandardMaterial({ color: "brown" })
+    );
+
+    // Posicionar la parte horizontal sobre la vertical
+    horizontalBox.position.y = 0.4;
+
+    // Agregar las partes al grupo de la cruz
+    crossGroup.add(verticalBox);
+    crossGroup.add(horizontalBox);
+
+    // Distribuir cruces en el escenario
+    const crosses = new THREE.Group();
+    scene.add(crosses);
+    for (let i = 0; i < 30; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 3 + Math.random() * 4;
+      const x = Math.sin(angle) * radius;
+      const z = Math.cos(angle) * radius;
+      const cross = crossGroup.clone();
+      cross.position.set(x, Math.random() * 0.4, z);
+      cross.rotation.x = (Math.random() - 0.5) * 0.4;
+      cross.rotation.y = (Math.random() - 0.5) * 0.4;
+      cross.rotation.z = (Math.random() - 0.5) * 0.4;
+      crosses.add(cross);
+    }
+
+    // Crear la geometría y el material para las pirámides
+    const pyramidGeometry = new THREE.ConeGeometry(0.5, 1, 4); // Pirámide con base cuadrada
+    const pyramidMaterial = new THREE.MeshStandardMaterial({
+      color: "darkgray",
+      roughness: 0.7,
+      metalness: 0.3,
+    });
+
+    // Crear un grupo para las pirámides
+    const pyramids = new THREE.Group();
+    scene.add(pyramids);
+
+    // Distribuir pirámides en el escenario
+    for (let i = 0; i < 30; i++) {
+      const angle = Math.random() * Math.PI * 2; // Ángulo aleatorio
+      const radius = 3 + Math.random() * 4; // Radio aleatorio
+      const x = Math.sin(angle) * radius; // Posición X
+      const z = Math.cos(angle) * radius; // Posición Z
+
+      const pyramid = new THREE.Mesh(pyramidGeometry, pyramidMaterial);
+      pyramid.position.set(x, Math.random() * 0.4, z); // Posición aleatoria
+      pyramid.rotation.x = (Math.random() - 0.5) * 0.4; // Rotación aleatoria en X
+      pyramid.rotation.y = (Math.random() - 0.5) * 0.4; // Rotación aleatoria en Y
+      pyramid.rotation.z = (Math.random() - 0.5) * 0.4; // Rotación aleatoria en Z
+
+      pyramids.add(pyramid); // Agregar pirámide al grupo
+    }
+
     /**
      * Lights
      */
